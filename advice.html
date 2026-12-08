@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advice | Tomer D. Ullman</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-143365354-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-143365354-1');
+    </script>
+
+    <style>
+        /* --- Same variables and header as the main page --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #fcfcfc;
+            --text-color: #333;
+            --light-gray: #f4f6f7;
+            --border-color: #e1e4e8;
+            --border-radius: 8px;
+            --max-width: 960px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding-bottom: 80px;
+        }
+
+        a { text-decoration: none; color: var(--accent-color); transition: color 0.2s; }
+        a:hover { color: #1d6fa5; }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 20px;
+        }
+        .site-title { font-size: 1.4rem; font-weight: 700; color: var(--primary-color); }
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav a {
+            font-weight: 600;
+            color: var(--primary-color);
+            padding: 8px 12px;
+            font-size: 0.95rem;
+        }
+        nav a:hover { background: var(--light-gray); border-radius: var(--border-radius); color: var(--accent-color); }
+        nav a.active { background: var(--light-gray); border-radius: var(--border-radius); color: var(--accent-color); }
+
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+
+        /* --- Page layout: contents on the left, advice on the right --- */
+        .page-intro { margin-top: 60px; }
+        .page-intro h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        .page-intro p { font-size: 1.1rem; max-width: 46em; }
+
+        .advice-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 50px;
+            align-items: start;
+            margin-top: 40px;
+        }
+
+        /* Table of contents */
+        .toc {
+            position: sticky;
+            top: 90px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 18px 20px;
+            font-size: 0.92rem;
+        }
+        .toc-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .toc ul { list-style: none; }
+        .toc > ul > li { margin-bottom: 10px; }
+        .toc > ul > li > a { font-weight: 600; color: var(--primary-color); }
+        .toc ul ul { margin: 4px 0 0 12px; border-left: 2px solid var(--light-gray); padding-left: 10px; }
+        .toc ul ul li { margin: 3px 0; }
+        .toc ul ul a { color: #555; }
+        .toc a:hover, .toc a.current { color: var(--accent-color); }
+
+        /* Advice content */
+        .advice-section { scroll-margin-top: 90px; margin-bottom: 55px; }
+        .advice-section h2 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        .advice-sub { scroll-margin-top: 90px; margin: 28px 0 0; }
+        .advice-sub h3 {
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        .advice-section p, .advice-sub p { margin-bottom: 14px; max-width: 42em; }
+        .advice-section ul, .advice-section ol { margin: 0 0 14px 1.4em; max-width: 42em; }
+        .advice-section li { margin-bottom: 6px; }
+        .advice-sub h4 {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin: 22px 0 6px;
+        }
+        .mistakes { list-style: none; margin-left: 0 !important; }
+        .mistakes li {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+        }
+        .mistakes li strong { color: #c0392b; }
+        .example {
+            background: var(--light-gray);
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 0 0 14px;
+            max-width: 42em;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+        .example p { margin-bottom: 6px; }
+        .example p:last-child { margin-bottom: 0; }
+
+        /* Small link icon that appears next to headings, for sharing a direct link */
+        .anchor {
+            opacity: 0;
+            margin-left: 8px;
+            font-size: 0.8em;
+            color: #aaa;
+            transition: opacity 0.2s;
+        }
+        h2:hover .anchor, h3:hover .anchor, h4:hover .anchor, .anchor:focus { opacity: 1; }
+        .advice-sub h4[id] { scroll-margin-top: 90px; }
+
+        /* Callout box, e.g. for "before you email me" notes */
+        .callout {
+            background: #f0f7fc;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            padding: 14px 18px;
+            margin: 0 0 16px;
+            max-width: 42em;
+        }
+
+        /* Resource links in the same badge style as the publications list */
+        .resource-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+        .pub-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .pub-badge:hover { background: var(--accent-color); color: #fff; }
+
+        /* Placeholder text: delete this rule once all sections are written */
+        .placeholder { color: #999; font-style: italic; }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--primary-color); color: #fff;
+            width: 45px; height: 45px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s, transform 0.2s;
+            font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 2000;
+        }
+        #backToTop:hover { transform: translateY(-3px); background: var(--accent-color); }
+        #backToTop.visible { opacity: 1; pointer-events: auto; }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 10px; padding: 15px; }
+            nav ul { gap: 6px; flex-wrap: wrap; justify-content: center; }
+            .page-intro { margin-top: 40px; }
+            .advice-layout { grid-template-columns: 1fr; gap: 30px; }
+            .toc { position: static; }
+            .advice-section, .advice-sub, .advice-sub h4[id] { scroll-margin-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="site-title">Tomer D. Ullman</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#teaching">Teaching</a></li>
+                    <li><a href="index.html#publications">Publications</a></li>
+                    <li><a href="advice.html" class="active">Advice</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="page-intro">
+            <h1>Advice</h1>
+            <p>Various thoughts about different aspects of academia, in the spirit of being helpful to others. This is all based on a very narrow perspective, and may not generalize. The plan is to update this periodically, for now it is mostly about applying to graduate school since that is the season during which this is written.</p>
+        </div>
+
+        <div class="advice-layout">
+
+            <!-- CONTENTS: add a line here for every section and subsection below -->
+            <aside class="toc">
+                <div class="toc-title">Contents</div>
+                <ul>
+
+                    <li><a href="#advice">On advice</a>
+                    </li>
+
+                    <li><a href="#grad-school">Applying to grad school</a>
+                        <ul>
+                            <li><a href="#working-with-me">Applying to work with me</a></li>
+                            <li><a href="#using-ai">Using AI</a></li>
+                            <li><a href="#statement">The research statement</a></li>
+                            <li><a href="#letters">Letters of recommendation</a></li>
+                            <li><a href="#how-many">How many programs to apply to</a></li>
+                            <li><a href="#personal-statement">Personal statements</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#in-grad-school">Being in grad school</a>
+                        <ul>
+                            <li><a href="#research-vs-classes">Research vs. classes</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+
+            <main>
+
+
+                <!-- ===================== SECTION ===================== -->
+
+                
+                <section class="advice-section" id="advice">
+                    <h2>Advice vs. Affirmation<a class="anchor" href="#advice" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
+                    <p>I have on occasion found myself on a panel meant to give advice to young students, and I noticed many of the statements people make in such panels do not actually count as "advice" (my own included). They SOUND like advice, they are said in the TONE of advice, but they are not advice. Something that sounds like a positive principle that most of us would agree we should try to adhere to in an "affirmation". </p>
+
+
+<p>Actual advice follows at least one of two principles: (1) You could not easily think of it on your own, and (2) The opposite has some plausibility. This leads to tests of whether a statement is advice or affirmation. To principle 1: try to picture in your head someone hearing the statement and going "ohhhhh, ok!" like they actually understood something new. If this image is comical, the statement is not advice. To principle 2: Invert the statement and try to imagine anyone giving that as advice with a straight face. Here too, if the image is comical, the statement is not advice. </p>
+                    <p>Let's try it. Suppose in a panel on advice to young students someone says "my advice is to remember to take time off, and spend it with your loved ones". Can you imagine a student in the audience slapping their forehead in realization, and then seriously writing it down with bolded lines in their notebook? The image is comical. Or, imagine instead the person on the panel had said "Listen, my advice to you is simple: Never ever take time off. Work yourself into the ground. And whatever you do, if you do take time off, don't spend it with loved ones." This too is comical. So this isn't advice, it is an affirmation. </p>
+
+                    <p>To be clear: affirmations have their place. More than that, they are extremely important. It is useful for students to hear affirmations, including in panels on giving advice. But, I also think that we should strive to give advice, in addition to affirmations. </p>
+
+
+                </section>
+
+                <!-- ===================== SECTION ===================== -->
+
+                <!-- ===================== SECTION ===================== -->
+
+
+                <section class="advice-section" id="grad-school">
+                    <h2>Applying to grad school<a class="anchor" href="#grad-school" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
+                    <p>Caveats! These are my opinions, based on my experiences. They are not secret tricks or guarantees. They are general guidelines, not meant to cover a host of idiosyncrasies and special cases.</p>
+
+                    <div class="advice-sub" id="working-with-me">
+                        <h3>Applying to work with me specifically<a class="anchor" href="#working-with-me" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <div class="callout">I generally aim to read applications in the upcoming cycle (2027), and any student is welcome to apply.</div>
+                        <p>My department has an admissions committee that makes admissions decisions. The committee takes the evaluations, preferences, and availability of faculty into account. But it isn&rsquo;t the case that individual faculty decide on their own whether or not to take someone on. </p>
+
+                        <h4 id="emailing-me">Emailing me<a class="anchor" href="#emailing-me" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h4>
+                        <p>Feel free to email me at <a href="mailto:tullman@fas.harvard.edu">tullman@fas.harvard.edu</a>. It&rsquo;s quite possible I won&rsquo;t get back to you. I certainly try to read things, but I am so behind on work that I can&rsquo;t guarantee answering. I&rsquo;m sorry.</p>
+                        <p>In writing to me, please <em>don&rsquo;t</em> use the standard AI-generated pitch, the one that picks a paper at random, tells the person who wrote it what they themselves wrote, raises a semi-obvious follow-up, and then ties it with a big needle and a rough thread back to one&rsquo;s own work.</p>
+                        <p>I understand that a student&rsquo;s time is precious, and I get the imagined calculus of casting hundreds of fishing hooks in parallel, to see if anything bites. But think of it from the perspective of the reader: they are getting many such emails, and they all look the same. I&rsquo;m not trying to moan and complain. I am telling you that from a strictly utilitarian, in-your-own-interest perspective, these emails are a bad idea. If your hooks are bad, you are not increasing your chances by casting a hundred of them.</p>
+
+                        <h4 id="research-fit">Does your research/background fit with the lab?<a class="anchor" href="#research-fit" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h4>
+                        <p>I'm interested in commonsense reasoning, and how everyday people understand the behavior of the objects and people around them. Within this, I'm interested empirically and computationally in intuitive physics and intuitive psychology. I think people build internal models of the world to make sense of all this. That's a pretty broad scope. I recommend reading papers from the past few years from the lab to get a sense of what this means more specifically. But, one thing to emphasize is that the lab is focused on humans as the main object of study. While many people in the lab do work on AI projects, we are not primarily studying ‘AI psychology’ as the first order topic. If your research is of the sort that would like to, say, examine how LLMs change their output in response to particular input as the main point, that is a worthwhile endeavor but you would probably want to apply to CS or CS-adjacent departments rather than Psychology. I'm happy to collaborate with people from other departments. </p>
+
+                        <p>Since the lab studies human reasoning, a diverse background that has something to do with that is highly encouraged. While students don't have to come with degrees in cognitive science (or adjacent fields like neuroscience, psychology, linguistics, etc), they do need to have some familiarity with it. Familiarity can come in the form of having taken classes on it, read relevant books and papers, going to workshops or conferences or summer schools, or anything else that shows you've been reading and thinking about human thinking. This is both a principled thing, and a practical issue: If you don't have a background in cognitive science you will spend a lot of time needing to catch up on it.</p>
+
+
+                    </div>
+
+                    <div class="advice-sub" id="using-ai">
+                        <h3>Using AI<a class="anchor" href="#using-ai" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <div class="callout">The advice is: don&rsquo;t use generative AI to write your research statement, or personal statement, or emails to faculty, or other such things. </div>
+                        <p>I say this for practical reasons, and for more starry-eyed ones.</p>
+                        <p><strong>The practical reason:</strong> in principle, machines will one day be able to do anything people can, but they are not there yet. AI writing still &lsquo;smells&rsquo; like AI writing, it absolutely sucks to read it, and you will be disesteemed for using it.</p>
+                        <p>Don&rsquo;t use it even for &lsquo;style and polish&rsquo; (<em>especially</em> not for &lsquo;style and polish&rsquo;). This can change your actual points (bad), and it also makes everything sound the same (bad, but in a different way). &ldquo;I used an LLM to help me write, but it was just to polish the style and grammar&rdquo; is something you&rsquo;ve probably come across, or done yourself, and many conferences, journals, and teachers are OK with it. But does it really just focus on the style and grammar? See more from an unofficial mini-experiment:</p>
+                        <div class="resource-links">
+                            <a class="pub-badge" href="https://bsky.app/profile/tomerullman.bsky.social/post/3mq33ctuupk2v" target="_blank">The &lsquo;just polishing&rsquo; mini-experiment</a>
+                        </div>
+                        <p><strong>The starry-eyed reason:</strong> but what if you&rsquo;re thinking, &ldquo;Haha, foolish Tomer, you think you can smell AI writing, but you wouldn&rsquo;t recognize CLaudSTRa 26.2 from a human!&rdquo; Debatable, but even if so, that&rsquo;s where the starry-eyed part comes in.</p>
+                        <p>We&rsquo;ve always had the secret hack of &lsquo;cheating&rsquo;. You could, in principle, pay a qualified human to fully write your materials for you. If you see what&rsquo;s wrong with that, apply the same reasoning to using generative AI for this. If you see nothing wrong with that, I don&rsquo;t know what to tell you.</p>
+                    </div>
+
+                    <div class="advice-sub" id="statement">
+                        <h3>The research statement (statement of purpose)<a class="anchor" href="#statement" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <p>This is about <em>what</em> it is that you want to do, why <em>this place or PI</em> specifically, and why <em>you</em> are the relevant person to be doing <em>this</em>.</p>
+                        <p>There is no one right way to do this, but here is a good breakdown.</p>
+
+                        <h4>The intro paragraph</h4>
+                        <p>This is the most important paragraph, like a &lsquo;mini&rsquo; version of the entire statement. It should clearly and concisely convey who you are, what your research questions are, what your goals are, and (potentially) why you&rsquo;re applying to work with these people &mdash; about one line each.</p>
+                        <p>Common mistakes in the opening paragraph:</p>
+                        <ul class="mistakes">
+                            <li><strong>Mistake 1:</strong> Not conveying the parts above.</li>
+                            <li><strong>Mistake 2:</strong> Opening with pithy quotes, or detailed versions of your life story, or anything else that takes up this very valuable real estate in which you should be conveying your questions and what you bring to the table.</li>
+                            <li><strong>Mistake 3:</strong> Being overly general with your research aims. &ldquo;I want to study the mind to better understand AI, and use AI to understand the mind&rdquo; &mdash; that&rsquo;s great, we all want that, but 200 other people wrote that exact same thing. It is not unique information.</li>
+                        </ul>
+                        <p>People worry that proposing specific questions narrows them down (&ldquo;What if this is not the <em>exact</em> thing I want to work on in grad school?&rdquo;). But a statement of purpose is not a <em>contract</em>; it will not be waved in front of you when you start grad school. The point of specific questions is to show that you can formulate such a question, and to give a sense of what you want to study. Think of it like: &ldquo;This is an <em>example</em> of the <em>kind</em> of thing I would like to study.&rdquo;</p>
+
+                        <h4>The middle paragraphs</h4>
+                        <p>This can get tricky. People often use the middle in a temporal way: &ldquo;First I did X, then Y, then Z.&rdquo; That can be done successfully, but it isn&rsquo;t the <em>only</em> way, and it isn&rsquo;t necessarily the most <em>effective</em> way.</p>
+                        <p>A different way of writing is to use each middle paragraph to reinforce a specific point about why you are the right person to pursue the question you laid out in the opening. Think of it as <strong>claim &rarr; evidence</strong>. Under the hood it can still be temporal, but that&rsquo;s not the main issue. If your question was X, a skeleton for the middle paragraphs would be:</p>
+                        <div class="example">
+                            <p>&ldquo;Pursuing X requires a background in statistics. I have that, having done [A, B, C], giving me skills [S1, S2, S3].&rdquo;</p>
+                            <p>&ldquo;Pursuing X also means studying people. I can do that, having done [E, F, G].&rdquo;</p>
+                        </div>
+                        <p>Common mistakes in the middle paragraphs:</p>
+                        <ul class="mistakes">
+                            <li><strong>Mistake 1:</strong> The paragraph tries to do too much at once. Think of each paragraph as revolving around one unique &lsquo;topic sentence&rsquo;, such that if the essay was lost and only the topic sentences remained, people could still read those and get the logical flow and gist. If you can&rsquo;t find a topic sentence for a paragraph, delete it. If you need more than one topic sentence to describe a paragraph, split it.</li>
+                            <li><strong>Mistake 2:</strong> Trailing off on the last line. The last line of a middle paragraph should be a strong closer, not an &ldquo;oh, and by the way, this other thing.&rdquo;</li>
+                            <li><strong>Mistake 3:</strong> Not gluing the first line. The first line should flow logically from the previous paragraph, but it also should not have empty referents like &ldquo;This shows that&hellip;&rdquo;. Assume your reader had a mini brain-wipe with every new paragraph: they do not know what an empty &lsquo;this&rsquo; or &lsquo;that work&rsquo; refers to.</li>
+                        </ul>
+                        <p>In general, try to put yourself in the frame of mind of a reader who constantly thinks &ldquo;why are you telling me this?&rdquo;, and feel free to shout the answer at them. Do not rely on the reader to do the inference work. Don&rsquo;t expect them to figure out something like &ldquo;Oh, she did X&hellip; so, hmm, that must mean she has technical skills in Y.&rdquo; Spell it out: &ldquo;I did X, which shows I have technical skills in Y, which is important for answering my main research question Q.&rdquo;</p>
+                        <p>By the way, the middle paragraphs don&rsquo;t <em>all</em> have to be about the specific research. A topic sentence can be &ldquo;I am a community organizer, I think that is important, and I will bring that spirit to the lab.&rdquo; That&rsquo;s valid, and the same rules apply: make it about a single point and spell it out, claim &rarr; evidence.</p>
+
+                        <h4>The last (or second-to-last) paragraph: fit</h4>
+                        <p>Up to here, a statement is usually &lsquo;generic&rsquo;: it doesn&rsquo;t change much between schools. But now you need to say what it is about the specific program, department, or PI that makes you a fit for them, and them a fit for you. I don&rsquo;t have much to say here, because this part is usually fine. Still, some mistakes I&rsquo;ve seen:</p>
+                        <ul class="mistakes">
+                            <li><strong>Mistake 1:</strong> Clearly not having actually read the work of the PIs you mention. It&rsquo;s not common, but it happens enough that I want to warn people about it: we notice.</li>
+                            <li><strong>Mistake 2:</strong> Mixing this paragraph up with other points (see &lsquo;topic sentence&rsquo; above).</li>
+                        </ul>
+                        <p>See also Roman Feiman&rsquo;s great advice on research statements:</p>
+                        <div class="resource-links">
+                            <a class="pub-badge" href="https://x.com/RomanFeiman/status/1585700225280528385" target="_blank">Roman Feiman on research statements</a>
+                        </div>
+                    </div>
+
+                    <div class="advice-sub" id="letters">
+                        <h3>Letters of recommendation<a class="anchor" href="#letters" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <ol>
+                            <li><strong>Warn people ahead of time</strong> that you are going to ask them for letters. It takes a while to write these.</li>
+                            <li><strong>More letters is not better.</strong> Some people think more letters = better. I don&rsquo;t. Letters are not additive, they average. If you have four letters that correspond to [8, 8, 9, 6], just send in the top three.</li>
+                            <li><strong>A good letter is effective, not just warm.</strong> An effective letter talks about you in specifics. Consider: &ldquo;I met Alex a few times, they seem smart, I&rsquo;m sure they&rsquo;ll do really well.&rdquo; That is 9/10 for positivity, and 0 for effect. Ask people who can write you effective letters.</li>
+                            <li><strong>Help your writers.</strong> Tell them the programs you&rsquo;re applying to, your relevant strengths, and specific things, anecdotes, or achievements you are proud of. Many professors appreciate the reminder. But do check first whether they want this (&ldquo;In drafting the letter, would it be useful for me to&hellip;?&rdquo;).</li>
+                        </ol>
+                    </div>
+
+                    <div class="advice-sub" id="how-many">
+                        <h3>How many programs to apply to<a class="anchor" href="#how-many" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <p>The annoying, honest answer is &lsquo;not too many, not too few&rsquo;.</p>
+                        <p><strong>The argument for more than you think:</strong> There are <em>many</em> people applying to top programs. Suppose you are one of 1,000. Even if you have top grades, top letters, research experience, and so on, that puts you in the top-10% bucket &mdash; that&rsquo;s still one in 100, and the program is only taking 10 people. So your odds are one in 10, and at that point it&rsquo;s almost a coin flip. You should be flipping that coin more times.</p>
+                        <p><strong>The argument for fewer than you think:</strong> Despite what I said above, try to imagine getting a &lsquo;yes&rsquo; from a program. Do you feel &ldquo;woo!&rdquo;, or do you feel &ldquo;oh! Nice&hellip; if I have to, that&rsquo;s good, I guess&rdquo;? I would consider dropping the places that make you feel the second way.</p>
+                    </div>
+
+                    <div class="advice-sub" id="personal-statement">
+                        <h3>Personal statements<a class="anchor" href="#personal-statement" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <p>Honestly, I wasn&rsquo;t sure whether to even comment on this. Personal statements truly are personal and up to you, and different schools have different things in mind, so make sure to read the prompt carefully. But:</p>
+                        <p>People sometimes think personal statements <em>have</em> to be about &lsquo;challenges met and overcome&rsquo;. They don&rsquo;t. It&rsquo;s obviously OK to write about that, but you don&rsquo;t <em>have</em> to. The statements are usually about giving a sense of who you are as a person, and that can take many forms.</p>
+                        <p>Think of it this way: if a reader is going through 50 applications, they tend to blur together. The reader is trying to think back to Alex. Who is Alex&hellip;? Were they the person who wanted to figure out the mind to build better AI? Maybe&hellip; or maybe that was one of 10 other people who said that? But wait, in their personal statement Alex wrote about their love of dance. Oh, right, Alex &mdash; the dancer!</p>
+                        <p>It isn&rsquo;t that being in dance is evaluated per se, nor that the essay on dance is about the challenges one met in dance classes. It is about giving a picture of who you are. A difficulty readers face in evaluation is that things blur together, and personal statements can be effective if they help convey a memorable impression. You can be memorable in many ways, first and foremost by being yourself.</p>
+                        <p>I again caution that this advice isn&rsquo;t meant to fit everyone: personal statements <em>are</em> personal, and are used differently (or not at all). I am only addressing a specific thing I sometimes see students facing, when they think it <em>has</em> to be about challenges met and overcome.</p>
+                    </div>
+
+
+                </section>
+
+                <!-- ===================== SECTION ===================== -->
+                <section class="advice-section" id="in-grad-school">
+                    <h2>Being in grad school<a class="anchor" href="#in-grad-school" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h2>
+
+                    <div class="advice-sub" id="research-vs-classes">
+                        <h3>Research vs. classes<a class="anchor" href="#research-vs-classes" aria-label="Link to this section"><i class="fa-solid fa-link"></i></a></h3>
+                        <div class="callout">Graduate school is not simply a tougher level of the game known as &lsquo;undergraduate&rsquo;. It is a different game.</div>
+                        <p>Now that you are in graduate school, what matters is research. This should be your main focus, not grades. Classes should be viewed as an instrument in the service of research.</p>
+                        <p>What does this mean, practically? For one thing, it means you don&rsquo;t need to worry as much about grades. Obviously, don&rsquo;t fail your classes, but getting an A+ is simply not that important if getting it means taking time away from research.</p>
+                        <p><strong>To explain by way of a negative example:</strong> in my first year of grad school I signed up for one of the hardest classes at MIT, a two-semester, graduate-level course on algorithms and inference. I didn&rsquo;t exactly know what this had to do with my research. I just had the vague impression that I didn&rsquo;t have enough &lsquo;computational chops&rsquo; (which was true), and I was also used to taking on challenging things. The class ended up taking a lot of my time: homework, reading, quizzes, classes. For those first two semesters it was a major part of my life. And because people respond to clear deadlines, I would prioritize getting the problem set in on time, while fuzzier things like &lsquo;think about research&rsquo; suffered.</p>
+                        <p><strong>To explain by way of a positive example:</strong> the other class I took in my first year of grad school was an advanced special seminar taught by giants in the field (Liz Spelke, Sue Carey, Josh Tenenbaum), who came together to discuss computational models and development. The class was an eye-opener into topics I didn&rsquo;t even know I was interested in, and the weekly deadlines and discussions forced me to read a lot and think hard about it. The end-of-class project eventually turned into my first NeurIPS submission, and the people I worked on it with remain colleagues and friends years later. The project required me to learn a bunch of computational stuff, but the class above didn&rsquo;t actually help with that much!</p>
+                        <p>My point is that you should think of classes instrumentally. Are they going to teach you something you need for your research? Are they going to help you form connections with relevant researchers? Given this, prioritize seminars that go deep into topics of interest, and classes with final projects that can be turned into research.</p>
+
+                        <h4>Two caveats</h4>
+                        <p><strong>On grades:</strong> if you are taking a seminar with a relevant faculty member and the main thing is writing papers, obviously you <em>should</em> strive for an A+. Not as the end goal of getting a gold star, but because that faculty member is relevant, and writing a good paper is a good way to get them to know who you are.</p>
+                        <p><strong>On taking classes for their own sake:</strong> I&rsquo;m not against taking Assyrian poetry if you simply love it and your advisor is OK with you spending your time that way (for the sake of this example, I am assuming Assyrian poetry is not relevant to your research). If you are being intentional about the fact that the class is not about research but about expanding who you are as a person, go for it. My argument here is against taking something like &lsquo;Level 3 Calculus&rsquo; just because that&rsquo;s what comes after &lsquo;Level 2 Calculus&rsquo;, and you think grad school is the next level after beating undergrad.</p>
+                    </div>
+                </section>
+
+                <!--
+                TO ADD A NEW SECTION: copy everything from <section ...> to </section>,
+                give it a new id (e.g. id="writing-papers"), and add a matching line to the Contents list above.
+
+                TO ADD A SUBSECTION: copy one <div class="advice-sub" ...> ... </div> block inside a section,
+                give it a new id, and add it under that section in the Contents list.
+                -->
+
+            </main>
+        </div>
+    </div>
+
+    <div id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">&#8679;</div>
+
+    <script>
+        // Back-to-top button
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function () {
+            backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        // Highlight the section you're reading in the Contents list
+        const tocLinks = document.querySelectorAll('.toc a');
+        const targets = Array.from(tocLinks)
+            .map(a => document.querySelector(a.getAttribute('href')))
+            .filter(Boolean);
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tocLinks.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + entry.target.id));
+                }
+            });
+        }, { rootMargin: '-90px 0px -70% 0px' });
+        targets.forEach(t => observer.observe(t));
+    </script>
+</body>
+</html>
